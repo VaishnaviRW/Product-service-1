@@ -1,0 +1,33 @@
+<div class="row" *ngIf="productArr.length >0; else noproduct">
+    <div class="col-md-4 mb-3" *ngFor="let proud of productArr ; TrackBy : trackbyproduct">
+        <mat-card class="h-100">
+            <mat-card-title>
+                {{proud.title}}
+            </mat-card-title>
+            <mat-card-subtitle>
+                <img class="w-100" src="{{proud.image}}" alt="">
+            </mat-card-subtitle>
+            <mat-card-content>
+                {{proud.description}}
+             <strong>Price : {{proud.price|currency :'INR'}}</strong>
+            </mat-card-content>
+            <mat-card-actions class="d-flex justify-content-between">
+                <button mat-mini-fab color="primary"
+                (click)="oneditt(proud)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-mini-fab color="warn"
+                (click)="removed(proud.id)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+
+
+<ng-template #noproduct>
+    <p class="alert alert-info">
+        Add Product Items  !!!
+    </p>
+</ng-template>
